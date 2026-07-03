@@ -1,0 +1,16 @@
+variavel.map (mapeia todo o array e passa por ele todo)
+
+{variavel.map( (paramentros)=> (
+    .......
+    ............
+    .... => codigo que se repetira enquanto houver itens no array
+))} => usar para crirar produtos non banco de dados e mostrar na tela 
+
+na pagina de registro usar duas funções, async handleget (){}=> para puxar para o servidor oq foi registrado
+                                          export functions (){}=> para criar a front ("use client")
+
+colocar tudo do banco de dados dentro de uma variavel para poder usar o .map()
+criar a pasta actions para manipular o banco de dados
+
+
+quando o cadastro for enviado ao banco de dados com sucesso use o .then para usar o ui/alert para avisar ao usuario que aquela ação foi feita com sucesso

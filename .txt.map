@@ -1,0 +1,53 @@
+1. O Motor do React: O Método .map()
+TypeScript
+{fotos.map((foto, index) => ( ... ))}
+Aqui você está usando JavaScript puro dentro do JSX (o HTML do React).
+
+O que faz: O .map() percorre o array fotos item por item. Para cada foto encontrada, ele executa uma função que "cospe" um bloco de código visual na tela.
+
+Os Parâmetros:
+
+foto: É o objeto atual do loop (ex: na primeira volta, ele vale { src: "/bolsas.jpg", alt: "Foto 1" }).
+
+index: É a posição numérica desse objeto no array (0, 1, 2...).
+
+2. A Estrutura do Slide: CarouselItem e a propriedade key
+TypeScript
+<CarouselItem key={index}>
+  <div className="p-1">
+<CarouselItem>: É o componente do Shadcn que avisa ao motor de deslize (embla-carousel) que este bloco específico é um "slide" individual. Por padrão, ele ocupa 100% da largura do carrossel.
+
+key={index}: O React exige uma chave única para cada item renderizado em uma lista. Isso ajuda o algoritmo do React a saber exatamente qual slide mudou, foi adicionado ou removido, garantindo performance e evitando bugs visuais de renderização.
+
+className="p-1": Uma div de embrulho com um pequeno espaçamento (padding de 4px). Isso serve para que, caso você coloque mais de uma foto por vez na tela, os slides não fiquem colados uns nos outros.
+
+3. A Moldura Visual: Card e CardContent
+TypeScript
+<Card className="overflow-hidden">
+  <CardContent className="flex aspect-video items-center justify-center p-0">
+Aqui o Shadcn entra em ação com os componentes de cartão para dar estrutura de bordas e sombras.
+
+overflow-hidden: Esta classe no <Card> é fundamental. Os cartões do Shadcn vêm com bordas arredondadas por padrão. Se a sua imagem interna for retangular, os cantos pontudos da imagem vão passar por cima do arredondado do cartão. O overflow-hidden corta cirurgicamente qualquer conteúdo que tente "vazar" para fora dos limites do cartão.
+
+aspect-video: Define uma proporção de tela fixa de 16:9 (a mesma de vídeos do YouTube ou TVs modernas). Isso garante que o carrossel tenha sempre a mesma altura, independentemente do tamanho real do arquivo da foto.
+
+flex items-center justify-center: Cria um container Flexbox que centraliza qualquer conteúdo no meio exato do card (tanto na horizontal quanto na vertical).
+
+p-0: Zera o espaçamento interno padrão do CardContent, permitindo que a imagem encoste nas bordas do cartão.
+
+4. A Exibição Inteligente da Imagem: A tag <img>
+TypeScript
+<img 
+  src={foto.src} 
+  alt={foto.alt} 
+  className="w-full h-full object-cover"
+/>
+Esta é a tag HTML que de fato exibe o seu arquivo de mídia, mas o grande segredo está nas classes utilitárias do Tailwind:
+
+src={foto.src} e alt={foto.alt}: Injetam dinamicamente os dados que destrinchamos lá no passo 1.
+
+w-full h-full: Força a imagem a esticar para ocupar 100% da largura (width) e 100% da altura (height) do container aspect-video.
+
+object-cover: Aqui está o truque de design. Quando você força uma imagem a ocupar um espaço fixo, ela normalmente fica achatada ou esticada (distorcida). O object-cover diz ao navegador: "Mantenha a proporção original da foto. Aumente o tamanho dela até preencher todo o espaço e, se sobrar algo nas laterais ou em cima, corte fora." É o mesmo comportamento de fotos de capa do Facebook ou Instagram.
+
+Resumo da ópera: Essa função pega a sua lista de caminhos de arquivos, cria um slide para cada um, coloca uma moldura com cantos arredondados e encaixa a foto perfeitamente dentro de um retângulo 16:9 sem distorcer a imagem.
